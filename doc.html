@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subdirectory Integration Guide</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --text: #1f2937;
+            --text-secondary: #4b5563;
+            --bg: #f9fafb;
+            --card-bg: #ffffff;
+            --border: #e5e7eb;
+            --code-bg: #1e293b;
+            --code-text: #e2e8f0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 40px;
+            border: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            color: #111827;
+        }
+
+        .subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            color: #111827;
+            display: flex;
+            align-items: center;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            color: #374151;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        /* Callouts */
+        .callout {
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .callout-info {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--primary);
+            color: #1e40af;
+        }
+
+        .callout-warning {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            color: #9a3412;
+        }
+
+        /* Code Blocks */
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 1.25rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: "Menlo", "Monaco", "Courier New", monospace;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin: 1rem 0;
+            position: relative;
+        }
+
+        code {
+            font-family: "Menlo", "Monaco", "Courier New", monospace;
+        }
+
+        p code, li code {
+            background-color: #f3f4f6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            color: #ec4899;
+            font-size: 0.875em;
+        }
+
+        /* Syntax Highlighting Simulation */
+        .token-comment { color: #94a3b8; }
+        .token-string { color: #a5d6ff; }
+        .token-keyword { color: #ff7b72; }
+        .token-function { color: #d2a8ff; }
+
+        /* Steps */
+        .steps {
+            list-style: none;
+            padding: 0;
+            counter-reset: step;
+        }
+
+        .steps li {
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .steps li::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2rem;
+            height: 2rem;
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            line-height: 2rem;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 0.875rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #dbeafe;
+            color: #1e40af;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Subdirectory Integration Guide</h1>
+    <div class="subtitle">
+        How to host your blog at <code>yourdomain.com/blog</code> using Reverse Proxy.
+    </div>
+
+    <div class="callout callout-info">
+        <strong>Why Subdirectory?</strong>
+        Hosting your blog in a subdirectory (e.g., <code>/blog</code> or <code>/news</code>) instead of a subdomain (<code>blog.yoursite.com</code>) consolidates <strong>Domain Authority (DA)</strong>, providing better SEO rankings for your main website.
+    </div>
+
+    <h2>1. Dashboard Configuration</h2>
+    <p>Before configuring your server, you must authorize your domain in our system.</p>
+    <ul class="steps">
+        <li>Log in to your <strong>Dashboard</strong>.</li>
+        <li>Navigate to <strong>Settings &gt; Custom Domain</strong>.</li>
+        <li>Enter your production domain (e.g., <code>your-business.com</code>).</li>
+        <li>Specify your desired path (e.g., <code>/blog</code>, <code>/news</code>, or <code>/docs</code>).</li>
+        <li>Click <strong>Save</strong>.</li>
+    </ul>
+
+    <hr style="border: 0; border-top: 1px solid var(--border); margin: 3rem 0;">
+
+    <h2>2. Choose Your Platform</h2>
+    <p>Select the instruction that matches your website's infrastructure.</p>
+
+    <h3 id="cloudflare">Option A: Cloudflare Workers <span class="badge">Recommended</span></h3>
+    <p>Best for <strong>Shopify, Wix, Squarespace</strong>, or any site using Cloudflare DNS. This method requires zero changes to your origin server.</p>
+
+    <div class="callout callout-warning">
+        <strong>Shopify Users:</strong> You cannot configure reverse proxies directly in Shopify. You <strong>must</strong> use this Cloudflare method.
+    </div>
+
+    <ol class="steps">
+        <li>Go to <strong>Cloudflare Dashboard</strong> &gt; <strong>Workers & Pages</strong>.</li>
+        <li>Create a new Worker (e.g., <code>blog-proxy</code>).</li>
+        <li>Click <strong>Edit Code</strong>, clear existing code, and paste the script below:</li>
+    </ol>
+
+    <pre><code><span class="token-keyword">const</span> CONFIG = {
+  <span class="token-comment">// Replace with your actual Brand Slug found in Dashboard</span>
+  BRAND_SLUG: <span class="token-string">'YOUR_BRAND_SLUG'</span>, 
+  
+  <span class="token-comment">// The path you want to use (must match Dashboard settings)</span>
+  <span class="token-comment">// e.g., '/blog', '/news', '/articles'</span>
+  BLOG_PATH: <span class="token-string">'/blog'</span>,
+  
+  ORIGIN: <span class="token-string">'https://aeo.how'</span>
+};
+
+<span class="token-keyword">export</span> <span class="token-keyword">default</span> {
+  <span class="token-keyword">async</span> <span class="token-function">fetch</span>(request, env, ctx) {
+    <span class="token-keyword">const</span> url = <span class="token-keyword">new</span> URL(request.url);
+
+    <span class="token-comment">// 1. Intercept requests to the Blog Path OR Next.js assets</span>
+    <span class="token-keyword">if</span> (url.pathname.startsWith(CONFIG.BLOG_PATH) || url.pathname.startsWith(<span class="token-string">'/_next/'</span>)) {
+      
+      <span class="token-comment">// 2. Rewrite logic: /news/post-1 -> /jarvis/blog/post-1</span>
+      <span class="token-keyword">let</span> targetPath = url.pathname;
+      
+      <span class="token-comment">// Only rewrite the content path, keep _next assets as is</span>
+      <span class="token-keyword">if</span> (!url.pathname.startsWith(<span class="token-string">'/_next/'</span>)) {
+         targetPath = url.pathname.replace(CONFIG.BLOG_PATH, <span class="token-string">`/${CONFIG.BRAND_SLUG}/blog`</span>);
+      }
+      
+      <span class="token-keyword">const</span> targetUrl = <span class="token-keyword">new</span> URL(targetPath + url.search, CONFIG.ORIGIN);
+
+      <span class="token-keyword">const</span> proxyRequest = <span class="token-keyword">new</span> Request(targetUrl, {
+        method: request.method,
+        headers: request.headers,
+        body: request.body,
+        redirect: <span class="token-string">'manual'</span>
+      });
+
+      <span class="token-comment">// 3. Critical: Pass original host for verification</span>
+      proxyRequest.headers.set(<span class="token-string">'X-Forwarded-Host'</span>, url.hostname);
+      
+      <span class="token-keyword">return</span> <span class="token-function">fetch</span>(proxyRequest);
+    }
+
+    <span class="token-comment">// 4. Pass all other traffic to your main website</span>
+    <span class="token-keyword">return</span> <span class="token-function">fetch</span>(request);
+  },
+};</code></pre>
+
+    <p><strong>Step 4: Map the Route</strong><br>
+    Go to <strong>Websites</strong> &gt; Select Domain &gt; <strong>Workers Routes</strong> &gt; <strong>Add Route</strong>:</p>
+    <ul>
+        <li><strong>Route:</strong> <code>your-domain.com/*</code> (Must cover root to handle all paths)</li>
+        <li><strong>Worker:</strong> Select the worker you created.</li>
+    </ul>
+
+    <hr style="border: 0; border-top: 1px solid var(--border); margin: 3rem 0;">
+
+    <h3 id="nextjs">Option B: Next.js (Rewrites)</h3>
+    <p>If your main website is built with Next.js, use <code>next.config.js</code>.</p>
+    
+    <pre><code><span class="token-keyword">const</span> nextConfig = {
+  <span class="token-keyword">async</span> <span class="token-function">rewrites</span>() {
+    <span class="token-keyword">return</span> [
+      {
+        <span class="token-comment">// Map /blog to our system</span>
+        source: <span class="token-string">'/blog'</span>,
+        destination: <span class="token-string">'https://aeo.how/YOUR_BRAND_SLUG/blog'</span>,
+      },
+      {
+        <span class="token-comment">// Map individual posts</span>
+        source: <span class="token-string">'/blog/:path*'</span>,
+        destination: <span class="token-string">'https://aeo.how/YOUR_BRAND_SLUG/blog/:path*'</span>,
+      },
+      {
+        <span class="token-comment">// CRITICAL: Proxy static assets (Images/JS)</span>
+        source: <span class="token-string">'/_next/:path*'</span>,
+        destination: <span class="token-string">'https://aeo.how/_next/:path*'</span>,
+      },
+    ];
+  },
+};</code></pre>
+
+    <hr style="border: 0; border-top: 1px solid var(--border); margin: 3rem 0;">
+
+    <h3 id="nginx">Option C: Nginx (WordPress / VPS)</h3>
+    <p>Add these location blocks to your Nginx server configuration block.</p>
+
+    <pre><code>server {
+    server_name your-domain.com;
+    
+    <span class="token-comment"># 1. Proxy the Blog Path</span>
+    location /blog {
+        <span class="token-comment"># Replace YOUR_BRAND_SLUG</span>
+        proxy_pass https://aeo.how/YOUR_BRAND_SLUG/blog;
+        
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_ssl_server_name on;
+    }
+
+    <span class="token-comment"># 2. Proxy Static Assets (Required)</span>
+    location /_next/ {
+        proxy_pass https://aeo.how/_next/;
+        proxy_ssl_server_name on;
+    }
+}</code></pre>
+
+    <hr style="border: 0; border-top: 1px solid var(--border); margin: 3rem 0;">
+
+    <h3 id="apache">Option D: Apache (WordPress / Shared Hosting)</h3>
+    <p>If you use Apache or `.htaccess`, ensure <code>mod_proxy</code> and <code>mod_ssl</code> are enabled.</p>
+
+    <pre><code><span class="token-comment"># Enable Proxy Engine</span>
+SSLProxyEngine On
+ProxyPreserveHost On
+
+<span class="token-comment"># 1. Proxy Blog Path</span>
+ProxyPass /blog https://aeo.how/YOUR_BRAND_SLUG/blog
+ProxyPassReverse /blog https://aeo.how/YOUR_BRAND_SLUG/blog
+
+<span class="token-comment"># 2. Proxy Static Assets</span>
+ProxyPass /_next https://aeo.how/_next
+ProxyPassReverse /_next https://aeo.how/_next</code></pre>
+
+    <hr style="border: 0; border-top: 1px solid var(--border); margin: 3rem 0;">
+
+    <h2>3. Verify Installation</h2>
+    <p>Visit <code>https://your-domain.com/blog</code> (or your chosen path).</p>
+    <ul>
+        <li>✅ <strong>Check URL:</strong> It should stay on your domain, not redirect to aeo.how.</li>
+        <li>✅ <strong>Check Images:</strong> If images/layout are broken, check the <code>/_next/</code> proxy rule.</li>
+        <li>✅ <strong>Check SEO:</strong> Right-click &gt; View Source. Search for <code>canonical</code>. It should show your custom domain URL.</li>
+    </ul>
+
+    <footer>
+        Need help? Contact our support team.
+    </footer>
+</div>
+
+</body>
+</html>
